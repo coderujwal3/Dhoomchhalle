@@ -54,7 +54,7 @@ const AppRoutes = () => {
             <Route path="/transport" element={<Transport />} />
             <Route path="/timings" element={<Timings />} />
             <Route path="/fare-check" element={<FareCheck />} />
-            <Route path="/contributors" element={<Contributors />} />
+            {/* <Route path="/contributors" element={<Contributors />} /> */}
 
             <Route path="/hotels/:id" element={<HotelDetails />} />
             <Route path="/hotel/:hotel_id" element={<HotelDetails />} />

@@ -1,9 +1,9 @@
-import { createTransport } from 'nodemailer';
+import { Resend } from 'resend';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-let transporter = null;
+let resendClient = null;
 let warnedEmailConfig = false;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,52 +12,65 @@ const logoPath = path.join(assetsDir, 'DhoomLogo(1).png');
 const logoExists = fs.existsSync(logoPath);
 const logoAttachment = logoExists ? {
     filename: path.basename(logoPath),
-    path: logoPath,
-    cid: 'dhoomchhalle-logo',
+    content: fs.readFileSync(logoPath),
+    contentId: 'dhoomchhalle-logo',
 } : null;
 
-function getTransporter() {
-    if (transporter) return transporter;
-    if (!process.env.EMAIL_USER || !process.env.CLIENT_ID || !process.env.CLIENT_SECRET || !process.env.REFRESH_TOKEN || !process.env.ACCESS_TOKEN) {
+/*
+ * Legacy Gmail OAuth2 transport. Replaced with Resend; kept commented for reference.
+ *
+ * import { createTransport } from 'nodemailer';
+ * const transporter = createTransport({
+ *     host: "smtp.gmail.com",
+ *     port: 587,
+ *     secure: false,
+ *     auth: {
+ *         type: 'OAuth2',
+ *         user: process.env.EMAIL_USER,
+ *         clientId: process.env.CLIENT_ID,
+ *         clientSecret: process.env.CLIENT_SECRET,
+ *         refreshToken: process.env.REFRESH_TOKEN,
+ *         accessToken: process.env.ACCESS_TOKEN,
+ *     },
+ * });
+ */
+
+function getResendClient() {
+    if (resendClient) return resendClient;
+
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (!apiKey) {
         if (!warnedEmailConfig) {
-            console.warn("Email credentials are missing. Email notifications are disabled.");
+            console.warn("RESEND_API_KEY is missing. Email notifications are disabled.");
             warnedEmailConfig = true;
         }
         return null;
     }
 
-    transporter = createTransport({
-        host: "smtp.gmail.com",
-        port: 587,
-        secure: false,
-        auth: {
-            type: 'OAuth2',
-            user: process.env.EMAIL_USER,
-            clientId: process.env.CLIENT_ID,
-            clientSecret: process.env.CLIENT_SECRET,
-            refreshToken: process.env.REFRESH_TOKEN,
-            accessToken: process.env.ACCESS_TOKEN,
-        },
-    });
-
-    return transporter;
+    resendClient = new Resend(apiKey);
+    return resendClient;
 }
 
-// Function to send email
 const sendEmail = async (to, subject, text, html, attachments = []) => {
     try {
-        const emailTransporter = getTransporter();
-        if (!emailTransporter) return false;
+        const client = getResendClient();
+        if (!client) return false;
 
-        await emailTransporter.sendMail({
-            from: `"Dhoomchhalle" <${process.env.EMAIL_USER}>`, // sender address
-            to, // list of receivers
-            subject, // Subject line
-            text, // plain text body
-            html, // html body
+        const { data, error } = await client.emails.send({
+            from: process.env.EMAIL_FROM || 'Dhoomchhalle <no-reply@dhoomchhalle.ujwalsingh.tech>',
+            to,
+            subject,
+            text,
+            html,
             attachments,
         });
-        return true;
+
+        if (error) {
+            console.error('Error sending email:', error);
+            return false;
+        }
+
+        return Boolean(data?.id);
     } catch (error) {
         console.error('Error sending email:', error);
         return false;

@@ -66,14 +66,14 @@ const HeroSection = () => {
       rounded: "rounded-full",
       border: "hover:border-3 hover:border-red-700",
     },
-    {
-      label: "Creators",
-      icon: UserCircle2,
-      to: "/contributors",
-      bg: "bg-amber-500",
-      rounded: "rounded-full",
-      border: "hover:border-3 hover:border-red-700",
-    },
+    // {
+    //   label: "Creators",
+    //   icon: UserCircle2,
+    //   to: "/contributors",
+    //   bg: "bg-amber-500",
+    //   rounded: "rounded-full",
+    //   border: "hover:border-3 hover:border-red-700",
+    // },
     {
       label: "Hotels",
       icon: Hotel,

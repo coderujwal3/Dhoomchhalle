@@ -32,7 +32,7 @@ Planning to give some facilities regarding the travel (currently planned only fo
 - Security hardening via Helmet, Mongo sanitize, CORS, rate limiting
 - Request validation via `express-validator`
 - Media uploads via Multer + Cloudinary
-- Email flows via Nodemailer (OTP + password reset)
+- Email flows via Resend (OTP + password reset)
 
 ### Dev & Deployment
 - Vercel Analytics and Speed Insights on client
@@ -258,6 +258,18 @@ cd server
 npm install
 npm run dev
 ```
+
+### Email configuration
+
+Configure `RESEND_API_KEY` in the server environment and, optionally, `EMAIL_FROM`:
+
+```env
+RESEND_API_KEY=re_...
+EMAIL_FROM="Dhoomchhalle <no-reply@dhoomchhalle.ujwalsingh.tech>"
+```
+
+Verify `dhoomchhalle.ujwalsingh.tech` in the Resend dashboard and publish its
+required DNS records before sending mail from this address.
 
 ## Website landing page
 <img width="1919" height="1019" alt="image" src="https://github.com/user-attachments/assets/64dbee39-b5a6-40bd-8546-4c5ebd34f9bf" />

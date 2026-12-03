@@ -104,6 +104,7 @@ const AppRoutes = () => {
               </GuestOnlyRoute>
             }
           />
+          <Route path="/not-found" element={<NotFound />} />
 
           {/* User Routes */}
 

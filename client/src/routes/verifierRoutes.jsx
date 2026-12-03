@@ -20,7 +20,7 @@ export const verifierRoutes = (
       path="reviews/rejected"
       element={<VerifierReviewsList filterStatus="rejected" />}
     />
-    <Route path="*" element={<Navigate to="/verifier" replace />} />
+    <Route path="*" element={<Navigate to="/not-found" replace />} />
   </Route>
 );
 

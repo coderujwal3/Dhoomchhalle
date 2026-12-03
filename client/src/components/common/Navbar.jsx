@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { logout as logoutRequest } from "../../services/auth.service";
@@ -13,10 +13,12 @@ const commonRoutes = [
   { to: "/fare-check", label: "Fare Check" },
 ]
 
-const routeBtnClass = "bg-red-600 text-white/90 p-2 rounded-md text-center hover:border-2 hover:border-amber-500";
+const routeBtnClass = "bg-red-600 text-white/90 p-2 rounded-md text-center hover:bg-red-700/90 hover:text-white/100 transition-colors duration-300";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [, setAuthTick] = useState(0);
   const navigate = useNavigate();
@@ -58,7 +60,7 @@ const Navbar = () => {
       transition={{ duration: 1, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/95 backdrop-blur-md shadow-gray-800/40 shadow-lg"
+          ? "bg-background/95 backdrop-blur-md shadow-amber-800/40 shadow-lg"
           : "bg-transparent"
       }`}
     >
@@ -78,27 +80,60 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          {commonRoutes.map((route,id)=> {
-            return (
-              <motion.div
-                key={route.label}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: (0.4 * (id+1)),
-                  duration: 0.4,
-                }}
-              >
-                <Link
-                  to={route.to}
-                  onClick={() => setIsOpen(false)}
-                  className={`font-sans text-lg ${routeBtnClass} font-medium transition-colors ${navTextClass}`}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+            className="relative"
+            onMouseEnter={() => setIsServicesOpen(true)}
+            onMouseLeave={() => setIsServicesOpen(false)}
+            onFocusCapture={() => setIsServicesOpen(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsServicesOpen(false);
+              }
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={isServicesOpen}
+              aria-controls="desktop-services-menu"
+              onClick={() => setIsServicesOpen((open) => !open)}
+              className={`inline-flex items-center gap-1 font-sans text-lg ${routeBtnClass} font-bold ${navTextClass}`}
+            >
+              Services
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`transition-transform duration-200 ${isServicesOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            <AnimatePresence>
+              {isServicesOpen && (
+                <motion.div
+                  id="desktop-services-menu"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute left-0 top-full z-50 w-56 pt-2"
                 >
-                  {route.label}
-                </Link>
-              </motion.div>
-            )
-          })}
+                  <div className="rounded-xl border border-amber-100 bg-white p-2 shadow-xl">
+                    {commonRoutes.map((route) => (
+                      <Link
+                        key={route.label}
+                        to={route.to}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="block rounded-lg px-4 py-2.5 font-sans text-sm font-medium text-gray-800 transition-colors hover:bg-orange-50 hover:text-orange-700 focus:bg-orange-50 focus:text-orange-700 focus:outline-none"
+                      >
+                        {route.label}
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
           {isAuthed ? (
             <>
               <motion.div
@@ -111,7 +146,7 @@ const Navbar = () => {
               >
                 <Link
                   to="/dashboard"
-                  className={`font-sans text-lg ${routeBtnClass} font-medium transition-colors ${navTextClass}`}
+                  className={`font-sans text-lg ${routeBtnClass} font-bold transition-colors ${navTextClass}`}
                 >
                   Dashboard
                 </Link>
@@ -125,7 +160,7 @@ const Navbar = () => {
                   duration: 0.6,
                 }}
                 onClick={handleLogout}
-                className={`font-sans text-lg font-medium transition-colors cursor-pointer ${navTextClass} border border-white/30 rounded-md px-3 py-1.5 hover:bg-white/10`}
+                className={`font-sans text-lg font-semibold transition-colors cursor-pointer ${navTextClass} border border-white/30 rounded-md px-3 py-1.5 hover:bg-white/10`}
               >
                 Log out
               </motion.button>
@@ -142,7 +177,7 @@ const Navbar = () => {
               >
                 <Link
                   to="/login"
-                  className={`font-sans text-lg ${routeBtnClass} font-medium transition-colors ${navTextClass}`}
+                  className={`font-sans text-lg ${routeBtnClass} font-semibold transition-colors ${navTextClass}`}
                 >
                   Login
                 </Link>
@@ -170,22 +205,54 @@ const Navbar = () => {
             className="md:hidden bg-background/98 backdrop-blur-md border-t border-border overflow-hidden"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
-              {commonRoutes.map((route, i) => (
-                <motion.div
-                  key={route.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={isMobileServicesOpen}
+                  aria-controls="mobile-services-menu"
+                  onClick={() => setIsMobileServicesOpen((open) => !open)}
+                  className="flex w-full items-center justify-between font-sans text-base font-medium text-gray-900 py-2 hover:text-orange-600/60 transition-colors"
                 >
-                  <Link
-                    to={route.to}
-                    onClick={() => setIsOpen(false)}
-                    className="font-sans text-base font-medium text-gray-900 py-2 hover:text-orange-600/60 transition-colors block"
-                  >
-                    {route.label}
-                  </Link>
-                </motion.div>
-              ))}
+                  Services
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${isMobileServicesOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                <AnimatePresence>
+                  {isMobileServicesOpen && (
+                    <motion.div
+                      id="mobile-services-menu"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden pl-4"
+                    >
+                      {commonRoutes.map((route, i) => (
+                        <motion.div
+                          key={route.label}
+                          initial={{ opacity: 0, x: -12 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: i * 0.04 }}
+                        >
+                          <Link
+                            to={route.to}
+                            onClick={() => {
+                              setIsOpen(false);
+                              setIsMobileServicesOpen(false);
+                            }}
+                            className="block py-2 font-sans text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
+                          >
+                            {route.label}
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               {isAuthed ? (
                 <>
                   <motion.div

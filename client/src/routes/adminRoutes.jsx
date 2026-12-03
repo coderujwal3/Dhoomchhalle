@@ -22,7 +22,7 @@ export const adminRoutes = (
     <Route path="settings" element={<AdminSettings />} />
     <Route path="hotels" element={<AdminHotels />} />
     <Route path="addhotelform" element={<AddHotelForm />} />
-    <Route path="*" element={<Navigate to="/admin" replace />} />
+    <Route path="*" element={<Navigate to="/not-found" replace />} />
   </Route>
 );
 

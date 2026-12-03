@@ -16,6 +16,7 @@ const OTP_PURPOSES = {
     ENABLE_2FA: "enable_2fa",
 };
 const OTP_EXPIRY_MS = 10 * 60 * 1000;
+const VERIFIER_EMAIL_VERIFICATION_EXPIRY_MS = 24 * 60 * 60 * 1000;
 
 function sanitizePublicUser(user) {
     if (!user) {
@@ -216,6 +217,7 @@ async function logLoginActivity(userId, email, status, req, twoFactorAuthenticat
 async function userRegisterController(req, res) {
     try {
         const { email, name, password, phone } = req.body;
+        const requestedRole = req.body.role || "traveller";
 
         const isExists = await userModel.findOne({
             email: { $eq: email }
@@ -228,13 +230,52 @@ async function userRegisterController(req, res) {
             })
         }
 
-        const user = await userModel.create({
+        const userData = {
             email,
             name,
             password,
             phone,
             role: "traveller",
-        })
+        };
+        let verifierVerificationToken;
+
+        if (requestedRole === "verifier") {
+            verifierVerificationToken = crypto.randomBytes(32).toString("hex");
+            userData.verifierApplicationStatus = "pending_verification";
+            userData.verifierEmailVerificationToken = crypto
+                .createHash("sha256")
+                .update(verifierVerificationToken)
+                .digest("hex");
+            userData.verifierEmailVerificationExpires = new Date(
+                Date.now() + VERIFIER_EMAIL_VERIFICATION_EXPIRY_MS,
+            );
+        }
+
+        const user = await userModel.create(userData);
+
+        if (requestedRole === "verifier") {
+            const clientOrigin = (process.env.CLIENT_ORIGIN || "http://localhost:5173").replace(/\/+$/, "");
+            const verifyLink = `${clientOrigin}/verify-verifier-email/${verifierVerificationToken}`;
+            const emailSent = await emailService.sendVerifierEmailVerification(
+                user.email,
+                user.name,
+                verifyLink,
+            );
+
+            if (!emailSent) {
+                await user.deleteOne();
+                return res.status(503).json({
+                    status: "failed",
+                    message: "We couldn't send the verification email. Please try registering again later.",
+                });
+            }
+
+            return res.status(202).json({
+                status: "success",
+                message: "Check your email to verify your address and submit your verifier application.",
+                data: { requiresEmailVerification: true },
+            });
+        }
 
         const accessToken = generateAccessToken(user._id);
         res.cookie("token", accessToken, cookieOptions)
@@ -265,6 +306,66 @@ async function userRegisterController(req, res) {
             status: "failed",
             message: "Unable to register user right now"
         })
+    }
+}
+
+async function verifyVerifierEmailController(req, res) {
+    try {
+        const { token } = req.params;
+        if (typeof token !== "string" || !/^[a-f0-9]{64}$/i.test(token)) {
+            return res.status(400).json({
+                status: "failed",
+                message: "This verification link is invalid or expired.",
+            });
+        }
+
+        const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+        const user = await userModel.findOneAndUpdate({
+            verifierEmailVerificationToken: { $eq: hashedToken },
+            verifierEmailVerificationExpires: { $gt: new Date() },
+            verifierApplicationStatus: "pending_verification",
+        }, {
+            $set: { verifierApplicationStatus: "pending_review" },
+            $unset: {
+                verifierEmailVerificationToken: 1,
+                verifierEmailVerificationExpires: 1,
+            },
+        }, { returnDocument: "after" });
+
+        if (!user) {
+            return res.status(400).json({
+                status: "failed",
+                message: "This verification link is invalid or expired.",
+            });
+        }
+
+        const clientOrigin = (process.env.CLIENT_ORIGIN || "http://localhost:5173").replace(/\/+$/, "");
+        const reviewLink = `${clientOrigin}/admin/verifier-applications`;
+        const adminNotificationSent = await emailService.sendVerifierApplicationNotification({
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            reviewLink,
+        });
+
+        if (!adminNotificationSent) {
+            console.error("Verifier application verified but admin notification email could not be sent.", {
+                userId: user._id.toString(),
+            });
+        }
+
+        return res.status(200).json({
+            status: "success",
+            message: adminNotificationSent
+                ? "Email verified. Your verifier application has been sent to the admin for review."
+                : "Email verified, but the admin notification could not be sent. Your application is saved for review.",
+            data: { adminNotificationSent },
+        });
+    } catch (error) {
+        return res.status(500).json({
+            status: "failed",
+            message: "Unable to verify your email right now.",
+        });
     }
 }
 
@@ -962,6 +1063,7 @@ async function getUserByIdController(req, res) {
 
 module.exports = {
     userRegisterController,
+    verifyVerifierEmailController,
     userLoginController,
     verifyOTPController,
     resendOTPController,

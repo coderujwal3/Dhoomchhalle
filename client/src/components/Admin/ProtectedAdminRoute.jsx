@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { getSession } from "../../services/auth.service";
 
 const ProtectedAdminRoute = ({ children }) => {
+  const location = useLocation();
   const [isAdmin, setIsAdmin] = useState(null);
   const [hasToken, setHasToken] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -41,7 +42,13 @@ const ProtectedAdminRoute = ({ children }) => {
   }
 
   if (!isAdmin) {
-    return <Navigate to={hasToken ? "/dashboard" : "/login"} replace />;
+    return (
+      <Navigate
+        to={hasToken ? "/dashboard" : "/login"}
+        state={hasToken ? undefined : { from: location }}
+        replace
+      />
+    );
   }
 
   return children;

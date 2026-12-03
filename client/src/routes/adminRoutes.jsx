@@ -10,6 +10,7 @@ const AdminAnalytics = lazy(() => import("../pages/AdminAnalytics"));
 const AdminSettings = lazy(() => import("../pages/AdminSettings"));
 const AdminHotels = lazy(() => import("../pages/AdminHotels"));
 const AddHotelForm = lazy(() => import("../components/Admin/AddHotelForm"));
+const VerifierApplications = lazy(() => import("../pages/VerifierApplications"));
 
 
 export const adminRoutes = (
@@ -20,6 +21,7 @@ export const adminRoutes = (
     <Route path="reports" element={<AdminReports />} />
     <Route path="analytics" element={<AdminAnalytics />} />
     <Route path="settings" element={<AdminSettings />} />
+    <Route path="verifier-applications" element={<VerifierApplications />} />
     <Route path="hotels" element={<AdminHotels />} />
     <Route path="addhotelform" element={<AddHotelForm />} />
     <Route path="*" element={<Navigate to="/not-found" replace />} />

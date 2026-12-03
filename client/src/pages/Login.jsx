@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { Eye, EyeOff, Lock, Mail, Sparkles } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { login, verifyOTP, resendOTP } from "../services/auth.service";
 import OTPVerification from "../components/auth/OTPVerification";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -18,6 +19,18 @@ function Login() {
   const canSubmit = useMemo(() => {
     return email.trim().length > 4 && password.length >= 8 && !isSubmitting;
   }, [email, password, isSubmitting]);
+
+  const getPostLoginPath = () => {
+    const intendedPath = location.state?.from;
+    if (
+      intendedPath?.pathname === "/admin" ||
+      intendedPath?.pathname?.startsWith("/admin/")
+    ) {
+      return `${intendedPath.pathname}${intendedPath.search || ""}${intendedPath.hash || ""}`;
+    }
+
+    return "/dashboard";
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,7 +63,7 @@ function Login() {
       }
 
       toast.success(res.message || "Logged in successfully");
-      navigate("/dashboard");
+      navigate(getPostLoginPath());
     } catch (error) {
       toast.error(
         error?.response?.data?.message || "Login failed due to unknown error",
@@ -81,7 +94,7 @@ function Login() {
 
       toast.success("2FA verified successfully!");
       setShowOTPVerification(false);
-      navigate("/dashboard");
+      navigate(getPostLoginPath());
     } catch (error) {
       toast.error(error?.response?.data?.message || "OTP verification failed");
     } finally {

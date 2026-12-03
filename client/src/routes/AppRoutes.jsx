@@ -6,6 +6,7 @@ import ClimbingBoxLoader from "react-spinners/ClimbingBoxLoader";
 const Home = lazy(() => import("../pages/Home"));
 const Login = lazy(() => import("../pages/Login"));
 const Register = lazy(() => import("../pages/Register"));
+const VerifyVerifierEmail = lazy(() => import("../pages/VerifyVerifierEmail"));
 const ForgotPassword = lazy(() => import("../pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("../pages/ResetPassword"));
 const Hotels = lazy(() => import("../pages/Hotels"));
@@ -87,6 +88,10 @@ const AppRoutes = () => {
                 <Register />
               </GuestOnlyRoute>
             }
+          />
+          <Route
+            path="/verify-verifier-email/:token"
+            element={<VerifyVerifierEmail />}
           />
           <Route
             path="/reset-password/:token"

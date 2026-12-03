@@ -12,6 +12,9 @@ router.get('/dashboard/revenue', authSystemUserMiddleware, adminController.getRe
 
 // User Management
 router.get('/users', authSystemUserMiddleware, adminController.getAllUsers);
+router.get('/verifier-applications', authSystemUserMiddleware, adminController.getPendingVerifierApplications);
+router.post('/verifier-applications/:userId/approve', authSystemUserMiddleware, adminController.approveVerifierApplication);
+router.post('/verifier-applications/:userId/reject', authSystemUserMiddleware, adminController.rejectVerifierApplication);
 router.get('/users/:userId', authSystemUserMiddleware, adminController.getUserDetails);
 router.put('/users/:userId/role', authSystemUserMiddleware, adminController.updateUserRole);
 router.delete('/users/:userId', authSystemUserMiddleware, adminController.deleteUser);

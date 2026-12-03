@@ -263,6 +263,99 @@ exports.getAllUsers = async (req, res) => {
     }
 };
 
+exports.getPendingVerifierApplications = async (_req, res) => {
+    try {
+        const applications = await userModel.find({
+            verifierApplicationStatus: 'pending_review',
+            role: 'traveller',
+        })
+            .select('name email phone createdAt verifierApplicationStatus')
+            .sort({ createdAt: 1 })
+            .lean();
+
+        res.status(200).json({
+            success: true,
+            message: "Pending verifier applications retrieved",
+            data: applications,
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error fetching verifier applications",
+        });
+    }
+};
+
+exports.approveVerifierApplication = async (req, res) => {
+    try {
+        const { userId } = req.params;
+        const user = await userModel.findOneAndUpdate(
+            {
+                _id: userId,
+                role: 'traveller',
+                verifierApplicationStatus: 'pending_review',
+            },
+            {
+                $set: { role: 'verifier', verifierApplicationStatus: 'approved' },
+            },
+            { returnDocument: 'after' },
+        ).select('-password');
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Pending verifier application not found",
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Verifier application approved",
+            data: user,
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error approving verifier application",
+        });
+    }
+};
+
+exports.rejectVerifierApplication = async (req, res) => {
+    try {
+        const { userId } = req.params;
+        const user = await userModel.findOneAndUpdate(
+            {
+                _id: userId,
+                role: 'traveller',
+                verifierApplicationStatus: 'pending_review',
+            },
+            {
+                $set: { verifierApplicationStatus: 'rejected' },
+            },
+            { returnDocument: 'after' },
+        ).select('-password');
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Pending verifier application not found",
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Verifier application rejected",
+            data: user,
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error rejecting verifier application",
+        });
+    }
+};
+
 exports.getUserDetails = async (req, res) => {
     try {
         const { userId } = req.params;

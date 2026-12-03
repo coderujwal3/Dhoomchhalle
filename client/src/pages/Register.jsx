@@ -36,6 +36,8 @@ function Register() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [role, setRole] = useState("traveller");
+  const [verifierEmailSent, setVerifierEmailSent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +78,14 @@ function Register() {
         phone: formattedPhone,
         password,
         confirmPassword,
+        role,
       });
+      if (role === "verifier") {
+        setVerifierEmailSent(true);
+        toast.success(res.message || "Check your email to verify your address");
+        return;
+      }
+
       localStorage.setItem("token", res.data?.token);
       toast.success(res.message || "Registered successfully");
       navigate("/dashboard");
@@ -106,7 +115,41 @@ function Register() {
           </p>
         </div>
 
+        {verifierEmailSent ? (
+          <div className="rounded-xl border border-emerald-300/30 bg-emerald-950/30 p-5 text-center">
+            <Mail size={28} className="mx-auto text-emerald-300" />
+            <h2 className="mt-3 text-lg font-semibold text-white">
+              Verify your email to continue
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-300">
+              We sent a verification link to <strong>{email}</strong>. After
+              you verify your address, your verifier application will be sent
+              to the admin team for review.
+            </p>
+            <p className="mt-3 text-xs text-zinc-400">
+              You won’t receive verifier access until an admin approves your
+              application.
+            </p>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          <label className="block">
+            <span className="text-sm text-zinc-200">Account type</span>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-white/20 bg-zinc-800 px-3 py-3 text-white outline-none focus:border-orange-400"
+            >
+              <option value="traveller">Traveller</option>
+              <option value="verifier">Verifier</option>
+            </select>
+            {role === "verifier" && (
+              <p className="mt-1 text-xs text-zinc-300">
+                Verifier access requires email verification and admin approval.
+              </p>
+            )}
+          </label>
+
           <label className="block">
             <span className="text-sm text-zinc-200">Full name</span>
             <div className="mt-1 flex items-center gap-2 rounded-xl border border-white/20 bg-black/20 px-3">
@@ -279,9 +322,16 @@ function Register() {
             type="submit"
             disabled={!canSubmit}
           >
-            {isSubmitting ? "Creating account..." : "Register"}
+            {isSubmitting
+              ? role === "verifier"
+                ? "Sending verification email..."
+                : "Creating account..."
+              : role === "verifier"
+                ? "Apply as verifier"
+                : "Register"}
           </button>
         </form>
+        )}
 
         <p className="text-sm text-zinc-300 mt-5 text-center">
           Already have an account?{" "}

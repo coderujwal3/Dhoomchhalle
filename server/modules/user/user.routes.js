@@ -26,6 +26,7 @@ router.get("/login-activity", authMiddleware, userController.getLoginActivityCon
  * POST validation requests
  */
 router.post("/register", registerValidation, validateRequest, userController.userRegisterController);
+router.post("/verify-verifier-email/:token", userController.verifyVerifierEmailController);
 router.post("/login", authLoginLimiter, loginValidation, validateRequest, userController.userLoginController);
 
 /**

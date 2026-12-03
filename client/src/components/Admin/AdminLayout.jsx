@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   HotelIcon,
+  UserCheck,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { logout } from "../../services/auth.service";
@@ -30,6 +31,12 @@ const AdminLayout = ({ children }) => {
   const menuItems = [
     { label: "Dashboard", path: "/admin", icon: LayoutDashboard, delay: 0.1 },
     { label: "Users", path: "/admin/users", icon: Users, delay: 0.16 },
+    {
+      label: "Verifier Applications",
+      path: "/admin/verifier-applications",
+      icon: UserCheck,
+      delay: 0.19,
+    },
     {
       label: "Reviews",
       path: "/admin/reviews",

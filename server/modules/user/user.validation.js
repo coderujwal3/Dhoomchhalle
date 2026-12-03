@@ -25,9 +25,8 @@ const registerValidation = [
     .withMessage("Please provide a valid phone number with country code (e.g., +919876543210)"),
   body("role")
     .optional()
-    .custom(() => {
-      throw new Error("Role cannot be assigned during self-registration");
-    }),
+    .isIn(["traveller", "verifier"])
+    .withMessage("Role must be traveller or verifier"),
   body("password")
     .notEmpty()
     .withMessage("Password is required")

@@ -31,6 +31,19 @@ const userSchema = new mongoose.Schema(
             enum: ["traveller", "admin", "verifier","hotel_owner","transport"],
             default: "traveller"
         },
+        verifierApplicationStatus: {
+            type: String,
+            enum: ["none", "pending_verification", "pending_review", "approved", "rejected"],
+            default: "none",
+        },
+        verifierEmailVerificationToken: {
+            type: String,
+            select: false,
+        },
+        verifierEmailVerificationExpires: {
+            type: Date,
+            select: false,
+        },
         suspended: {
             type: Boolean,
             default: false

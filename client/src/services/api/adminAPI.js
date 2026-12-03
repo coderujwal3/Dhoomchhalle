@@ -19,6 +19,12 @@ export const adminAPI = {
     if (search) url += `&search=${search}`;
     return apiClient.get(url);
   },
+  getPendingVerifierApplications: () =>
+    apiClient.get("/admin/verifier-applications"),
+  approveVerifierApplication: (userId) =>
+    apiClient.post(`/admin/verifier-applications/${userId}/approve`),
+  rejectVerifierApplication: (userId) =>
+    apiClient.post(`/admin/verifier-applications/${userId}/reject`),
   getUserDetails: (userId) => apiClient.get(`/admin/users/${userId}`),
   updateUserRole: (userId, newRole) =>
     apiClient.put(`/admin/users/${userId}/role`, { role: newRole }),

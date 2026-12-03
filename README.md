@@ -59,6 +59,7 @@ Dhoomchhalle follows a modular, domain-driven structure so each feature can evol
 
 - JWT-based authentication with access + refresh token handling.
 - Optional 2FA via OTP email verification during login/security actions.
+- Verifier sign-ups verify their email first and remain travellers until an admin approves the application.
 - Auth middleware validates token, checks blacklist, and confirms user still exists and is active.
 - Logout blacklists access token and revokes refresh token to prevent reuse.
 - Protected user dashboard (`/dashboard`) exposes profile, saved hotels, reviews, transport logs, settings, and reports.
@@ -261,11 +262,16 @@ npm run dev
 
 ### Email configuration
 
-Configure `RESEND_API_KEY` in the server environment and, optionally, `EMAIL_FROM`:
+Configure `RESEND_API_KEY` and `ADMIN_EMAIL` in the server environment.
+`ADMIN_EMAIL` receives verifier applications after applicants verify their email.
+Set `CLIENT_ORIGIN` to the client app's public origin in production; it defaults
+to `http://localhost:5173` for local development. `EMAIL_FROM` is optional:
 
 ```env
 RESEND_API_KEY=re_...
+ADMIN_EMAIL=admin@example.com
 EMAIL_FROM="Dhoomchhalle <no-reply@dhoomchhalle.ujwalsingh.tech>"
+CLIENT_ORIGIN=https://your-client-domain.example
 ```
 
 Verify `dhoomchhalle.ujwalsingh.tech` in the Resend dashboard and publish its

@@ -15,6 +15,13 @@ export async function register(payload) {
   return response.data;
 }
 
+export async function verifyVerifierEmail(token) {
+  const response = await apiClient.post(
+    `/auth/verify-verifier-email/${encodeURIComponent(token)}`,
+  );
+  return response.data;
+}
+
 export async function logout() {
   const response = await apiClient.post("/auth/logout");
   return response.data;

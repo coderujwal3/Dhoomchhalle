@@ -67,7 +67,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 flex items-center justify-between h-16 md:h-20">
         <Link
           to="/"
-          className="font-display flex flex-row justify-center items-center gap-3 md:gap-4.5 text-2xl md:text-4xl font-extrabold bg-linear-20 from-amber-900 to-amber-700 bg-clip-text text-transparent"
+          className="font-display flex flex-row justify-center items-center gap-3 md:gap-4.5 text-2xl md:text-4xl font-extrabold bg-linear-20 from-red-600 to-yellow-700 bg-clip-text text-transparent"
         >
           <img
             src="/DhoomLogo(1).png"

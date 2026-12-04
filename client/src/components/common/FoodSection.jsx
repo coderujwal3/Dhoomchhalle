@@ -5,6 +5,9 @@ import ScrollReveal from "./ui/ScrollReveal";
 import kachoriImg from "../../assets/kachori-sabzi.jpg";
 import paanImg from "../../assets/banarasi-paan.jpg";
 import malaiyyoImg from "../../assets/malaiyyo.jpg";
+import pahalwanLassiImg from "../../assets/lassi.jpg";
+// import baatichokhaImg from "../../assets/baatichokha.avif";
+import tamatarchaatImg from "../../assets/tamatarchaat.jpg";
 
 const foods = [
   {
@@ -36,6 +39,33 @@ const foods = [
     bestAtLocation: "https://maps.google.com/?q=Chowk+Varanasi",
     rating: 4.7,
   },
+  {
+    name: "Tamatar Chaat",
+    image: tamatarchaatImg,
+    description:
+      "A signature Varanasi specialty made with mashed potatoes, tangy tomatoes, green peas, Indian spices, and generous helpings of ghee, served hot in a clay kulhad.",
+    bestAt: "Kashi Chat Bhandar, Godowlia",
+    bestAtLocation: "https://maps.app.goo.gl/G8PknPCpiB3PGYeq9",
+    rating: 4.8,
+  },
+  {
+    name: "Pahalwan Lassi",
+    image: pahalwanLassiImg,
+    description:
+      "Thick, hand-churned yogurt topped with a heavy layer of fresh malai and dry fruits. A refreshing and indulgent drink to beat the heat of Varanasi.",
+    bestAt: " Pehalwan Lassi Shop Ravidas Gate, lanka",
+    bestAtLocation: "https://maps.app.goo.gl/G8PknPCpiB3PGYeq9",
+    rating: 4.8,
+  },
+  //  {
+  //   name: "Baati Chokha",
+  //   image: baatiChokhaImg,
+  //   description:
+  //     "A rustic Purvanchal and Bihari specialty of wheat-flour balls (baati) baked over wood or coal fire, served with a spiced mashed mixture (chokha) of roasted eggplant, tomato, and potato, all drenched in desi ghee.",
+  //   bestAt: " Baati chokha Restaurant",
+  //   bestAtLocation: "https://maps.app.goo.gl/XZzQH1WF2v4mWfTU6",
+  //   rating: 4.8,
+  // },
 ];
 
 const FoodSection = () => {

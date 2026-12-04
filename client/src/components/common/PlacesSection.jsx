@@ -6,6 +6,9 @@ import { useState } from "react";
 import kashiImg from "../../assets/kashi-vishwanath.jpg";
 import dashasImg from "../../assets/dashashwamedh-ghat.jpg";
 import ramnagarImg from "../../assets/ramnagar-fort.jpg";
+import assiImg from "../../assets/assi.jpeg";
+import vtbhuImg from "../../assets/vtbhu.jpeg";
+import sankatImg from "../../assets/sankat.jpg";
 
 const places = [
   {
@@ -41,10 +44,10 @@ const places = [
   {
     name: "Sankat Mochan Temple",
     category: "Temple",
-    image: kashiImg,
+    image: sankatImg,
     description:
       "A sacred temple dedicated to Lord Hanuman, believed to free devotees from all troubles.",
-    hours: "4:00 AM – 9:30 PM",
+    hours: "4:00 AM - 9:30 PM",
     fee: "Free",
     mapUrl: "https://maps.google.com/?q=Sankat+Mochan+Temple+Varanasi",
   },
@@ -64,10 +67,30 @@ const places = [
     image: ramnagarImg,
     description:
       "An ancient sandstone fort overlooking the Ganges with rich historical significance.",
-    hours: "9:00 AM – 5:00 PM",
+    hours: "9:00 AM - 5:00 PM",
     fee: "₹25",
     mapUrl:
           "https://www.google.com/maps/dir//4VFG%2B87X+Chunar+Fort,+Tammanpatti,+Uttar+Pradesh+231304/@25.1233673,82.8731595,17z/data=!4m16!1m7!3m6!1s0x398fca9ab966d9b7:0xe7373052fefe2f1d!2sChunar+Fort!8m2!3d25.1233625!4d82.8757344!16s%2Fm%2F0nd2yrt!4m7!1m0!1m5!1m1!1s0x398fca9ab966d9b7:0xe7373052fefe2f1d!2m2!1d82.8757344!2d25.1233625?entry=ttu&g_ep=EgoyMDI2MDMwMi4wIKXMDSoASAFQAw%3D%3D",
+  },
+  {
+    name: "Sarnath",
+    category: "Place",
+    image: assiImg,
+    description:
+      "Sarnath is a sacred Buddhist pilgrimage site and UNESCO World Heritage Site located northeast of Varanasi ",
+    hours: "Open 24 hours",
+    fee: "₹50",
+    mapUrl: "https://maps.google.com/?q=Assi+Ghat+Varanasi",
+  },
+  {
+    name: "Vishwanath Temple B.H.U.",
+    category: "Temple",
+    image: vtbhuImg,
+    description:
+      "vishwanath Temple is a massive white marble Hindu temple located inside the campus of Banaras Hindu University (BHU) in Varanasi",
+    hours: "4:00 AM – 10:00 PM",
+    fee: "Free",
+    mapUrl: "https://maps.google.com/?q=Assi+Ghat+Varanasi",
   },
 ];
 

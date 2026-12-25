@@ -17,7 +17,7 @@ const FareCheck = lazy(() => import("../pages/FareCheck"));
 const HotelDetails = lazy(() => import("../components/hotels/HotelDetails"));
 const UserDashboard = lazy(() => import("../pages/UserDashboard"));
 const UserProfile = lazy(() => import("../pages/UserProfile"));
-const Contributors = lazy(() => import("../pages/Contributors"));
+// const Contributors = lazy(() => import("../pages/Contributors"));
 // import RoutePlanner from "../pages/RoutePlanner";
 // import Profile from "../pages/Profile";
 // import AdminDashboard from "../pages/AdminDashboard";

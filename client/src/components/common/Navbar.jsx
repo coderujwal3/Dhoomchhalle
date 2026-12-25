@@ -67,7 +67,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 flex items-center justify-between h-16 md:h-20">
         <Link
           to="/"
-          className="font-display flex flex-row justify-center items-center gap-3 md:gap-4.5 text-2xl md:text-4xl font-extrabold bg-linear-20 from-red-600 to-yellow-700 bg-clip-text text-transparent"
+          className="font-display flex flex-row justify-center items-center gap-3 md:gap-4.5 text-2xl md:text-4xl font-extrabold bg-linear-20 bg-[linear-gradient(135deg,hsl(var(--saffron)),hsl(var(--gold)))] bg-clip-text text-transparent"
         >
           <img
             src="/DhoomLogo(1).png"
@@ -211,7 +211,7 @@ const Navbar = () => {
                   aria-expanded={isMobileServicesOpen}
                   aria-controls="mobile-services-menu"
                   onClick={() => setIsMobileServicesOpen((open) => !open)}
-                  className="flex w-full items-center justify-between font-sans text-base font-medium text-gray-900 py-2 hover:text-orange-600/60 transition-colors"
+                  className="flex w-full items-center justify-between font-sans text-base font-medium text-gray-200 py-2 hover:text-[hsl(var(--saffron))] hover:font-semibold transition-colors"
                 >
                   Services
                   <ChevronDown
@@ -243,7 +243,7 @@ const Navbar = () => {
                               setIsOpen(false);
                               setIsMobileServicesOpen(false);
                             }}
-                            className="block py-2 font-sans text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
+                            className="block py-2 font-sans text-sm font-medium text-gray-300 transition-colors hover:text-orange-600"
                           >
                             {route.label}
                           </Link>
@@ -274,7 +274,7 @@ const Navbar = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: (commonRoutes.length + 1) * 0.05 }}
                     onClick={handleLogout}
-                    className="font-sans text-base font-medium text-left text-gray-900 py-2 hover:text-orange-600/60 duration-300 transition-colors"
+                    className="font-sans text-base font-medium text-left text-gray-900 py-2 hover:text-orange-600/80 duration-300 transition-colors"
                   >
                     Log out
                   </motion.button>
@@ -289,7 +289,7 @@ const Navbar = () => {
                     <Link
                       to="/register"
                       onClick={() => setIsOpen(false)}
-                      className="font-sans text-base font-medium text-gray-900 py-2 hover:text-orange-600/60 transition-colors block"
+                      className="font-sans text-base font-medium text-gray-200 py-2 hover:text-orange-600/70 hover:font-semibold transition-colors block"
                     >
                       Register
                     </Link>
@@ -302,7 +302,7 @@ const Navbar = () => {
                     <Link
                       to="/login"
                       onClick={() => setIsOpen(false)}
-                      className="font-sans text-base font-medium text-gray-900 py-2 hover:text-orange-600/60 transition-colors block"
+                      className="font-sans text-base font-medium text-gray-200 py-2 hover:text-orange-600/70 hover:font-semibold transition-colors block"
                     >
                       Login
                     </Link>
